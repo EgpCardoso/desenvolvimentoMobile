@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ResultPage extends StatelessWidget {
+class ResultPage extends StatefulWidget {
   final String appChoiceImage;
   final String userChoiceImage;
   final String resultImage;
@@ -14,6 +14,11 @@ class ResultPage extends StatelessWidget {
     required this.resultText,
   });
 
+  @override
+  State<ResultPage> createState() => _ResultPageState();
+}
+
+class _ResultPageState extends State<ResultPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,14 +35,25 @@ class ResultPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _LabeledChoice(label: "Escolha do APP", imagePath: appChoiceImage),
+          _LabeledChoice(
+            label: "Escolha do APP",
+            imagePath: widget.appChoiceImage,
+          ),
           const SizedBox(height: 28),
-          _LabeledChoice(label: "Sua Escolha", imagePath: userChoiceImage),
+          _LabeledChoice(
+            label: "Sua Escolha",
+            imagePath: widget.userChoiceImage,
+          ),
           const SizedBox(height: 24),
-          Image.asset(resultImage, width: 96, height: 96, fit: BoxFit.contain),
+          Image.asset(
+            widget.resultImage,
+            width: 96,
+            height: 96,
+            fit: BoxFit.contain,
+          ),
           const SizedBox(height: 8),
           Text(
-            resultText,
+            widget.resultText,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
@@ -64,12 +80,17 @@ class ResultPage extends StatelessWidget {
   }
 }
 
-class _LabeledChoice extends StatelessWidget {
+class _LabeledChoice extends StatefulWidget {
   final String label;
   final String imagePath;
 
   const _LabeledChoice({required this.label, required this.imagePath});
 
+  @override
+  State<_LabeledChoice> createState() => _LabeledChoiceState();
+}
+
+class _LabeledChoiceState extends State<_LabeledChoice> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -78,15 +99,14 @@ class _LabeledChoice extends StatelessWidget {
         Container(
           width: 110,
           height: 110,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.grey.shade400, width: 2),
+          decoration: BoxDecoration(shape: BoxShape.circle),
+          child: ClipOval(
+            child: Image.asset(widget.imagePath, fit: BoxFit.contain),
           ),
-          child: ClipOval(child: Image.asset(imagePath, fit: BoxFit.contain)),
         ),
         const SizedBox(height: 10),
         Text(
-          label,
+          widget.label,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),

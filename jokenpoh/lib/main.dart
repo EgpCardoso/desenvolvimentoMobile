@@ -4,9 +4,14 @@ void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -16,9 +21,14 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +41,6 @@ class HomePage extends StatelessWidget {
         ),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
-
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -41,7 +50,6 @@ class HomePage extends StatelessWidget {
             height: 110,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.grey.shade400, width: 0),
               image: const DecorationImage(
                 image: AssetImage("lib/assets/images/padrao.png"),
                 fit: BoxFit.cover,
@@ -71,17 +79,24 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class _ChoiceIcon extends StatelessWidget {
+class _ChoiceIcon extends StatefulWidget {
   final String imagePath;
 
   const _ChoiceIcon({required this.imagePath});
 
   @override
+  State<_ChoiceIcon> createState() => _ChoiceIconState();
+}
+
+class _ChoiceIconState extends State<_ChoiceIcon> {
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: 72,
       height: 72,
-      child: ClipOval(child: Image.asset(imagePath, fit: BoxFit.contain)),
+      child: ClipOval(
+        child: Image.asset(widget.imagePath, fit: BoxFit.contain),
+      ),
     );
   }
 }
